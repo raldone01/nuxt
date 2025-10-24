@@ -689,7 +689,7 @@ describe('nuxt composables', () => {
     const res = await fetch('/cookie-test')
     const setCookieHeader = res.headers.get('set-cookie')
     expect(setCookieHeader).toBeTruthy()
-    expect(setCookieHeader).toContain('my-h3-counter=')
+    expect(setCookieHeader).toContain('my-counter=')
     expect(setCookieHeader).toContain('HttpOnly')
     expect(setCookieHeader).toContain('Secure')
     const html = await res.text()
