@@ -684,6 +684,20 @@ describe('nuxt composables', () => {
     const cookies = res.headers.get('set-cookie')
     expect(cookies).toMatchInlineSnapshot('"set-in-plugin=true; Path=/, accessed-with-default-value=default; Path=/, set=set; Path=/, browser-set=set; Path=/, browser-set-to-null=; Max-Age=0; Path=/, browser-set-to-null-with-default=; Max-Age=0; Path=/, browser-object-default=%7B%22foo%22%3A%22bar%22%7D; Path=/, theCookie=show; Path=/"')
   })
+
+  it('propagates httpOnly cookies from useFetch during SSR', async () => {
+    const { page } = await renderPage('/cookie-test')
+    const assertCounterValue = async (expected: number, message: string) => {
+      const counterElement = await page.locator('#counter-value').textContent()
+      expect(counterElement, message).toBe(expected.toString())
+    }
+    // The counter is 1 on the first load
+    await assertCounterValue(1, 'Initial counter value should be 1')
+    await page.getByText('Increment Counter').click()
+    // The counter is 2 after one increment
+    await assertCounterValue(2, 'Counter value after one increment should be 2')
+  })
+
   it('updates cookies when they are changed', async () => {
     const { page } = await renderPage('/cookies')
     async function extractCookie () {
